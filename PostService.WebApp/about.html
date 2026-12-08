@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про програму</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">📦 PostService</a>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="posting-list.html">Відправлення</a>
+      <a href="about.html" class="active">Про програму</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <h1>Про програму</h1>
+    <p>«Облік поштових відправлень» — вебклієнт REST API сервісу <b>PostService</b>.
+      Сторінки не містять готових даних: їх формує JavaScript за відповідями сервера.</p>
+
+    <h2>Можливості</h2>
+    <ul>
+      <li>перегляд списку відправлень (GET /postings);</li>
+      <li>створення нового відправлення (POST /postings);</li>
+      <li>редагування наявного відправлення (GET і PUT /postings/{id});</li>
+      <li>видалення відправлення (DELETE /postings/{id});</li>
+      <li>перевірка введених даних на клієнті та показ помилок, які повертає сервер (HTTP 400).</li>
+    </ul>
+
+    <h2>Технології</h2>
+    <table class="info">
+      <tr><td>Сервер</td><td>ASP.NET Core Minimal API (.NET 10), SQLite, Swagger</td></tr>
+      <tr><td>Вебклієнт</td><td>HTML, CSS, JavaScript (ES-модулі, Fetch API)</td></tr>
+      <tr><td>Настільний клієнт</td><td>Windows Forms (PostService.App)</td></tr>
+    </table>
+
+    <h2>Автор</h2>
+    <p>Скаковський Олександр, група ІТ-42.<br>
+      Рівненський кооперативний економіко-правовий фаховий коледж, 2026.</p>
+  </main>
+</body>
+</html>

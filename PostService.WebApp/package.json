@@ -1,0 +1,9 @@
+{
+  "name": "postservice-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Вебклієнт «Облік поштових відправлень» для REST API PostService",
+  "scripts": {
+    "start": "npx --yes http-server . -a localhost -p 3000 -c-1"
+  }
+}

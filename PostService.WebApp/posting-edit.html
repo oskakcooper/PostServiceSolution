@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нове відправлення</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="scripts/edit-page.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">📦 PostService</a>
+    <nav>
+      <a href="index.html">Головна</a>
+      <a href="posting-list.html" class="active">Відправлення</a>
+      <a href="about.html">Про програму</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <p class="crumbs"><a href="posting-list.html">← До списку відправлень</a></p>
+    <h1 id="page-title">Нове відправлення</h1>
+
+    <form id="posting-form" class="form" novalidate>
+      <div class="row">
+        <label>Відправник *<input name="from" autocomplete="off"></label>
+        <small data-error-for="from"></small>
+      </div>
+      <div class="row">
+        <label>Отримувач *<input name="to" autocomplete="off"></label>
+        <small data-error-for="to"></small>
+      </div>
+      <div class="row">
+        <label>Вміст *<input name="content" autocomplete="off"></label>
+        <small data-error-for="content"></small>
+      </div>
+      <div class="row">
+        <label>Спосіб доставки *<select name="deliveryType"></select></label>
+      </div>
+
+      <div class="grid-4">
+        <div class="row">
+          <label>Вага, кг *<input name="weight" type="number" step="0.01" min="0"></label>
+          <small data-error-for="weight"></small>
+        </div>
+        <div class="row">
+          <label>Ширина, см *<input name="width" type="number" step="1" min="1"></label>
+          <small data-error-for="width"></small>
+        </div>
+        <div class="row">
+          <label>Висота, см *<input name="height" type="number" step="1" min="1"></label>
+          <small data-error-for="height"></small>
+        </div>
+        <div class="row">
+          <label>Довжина, см *<input name="depth" type="number" step="1" min="1"></label>
+          <small data-error-for="depth"></small>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="row">
+          <label>Оголошена цінність, грн<input name="value" type="number" step="0.01" min="0"></label>
+          <small data-error-for="value"></small>
+        </div>
+        <div class="row">
+          <label>Вартість пересилання, грн *<input name="price" type="number" step="0.01" min="0"></label>
+          <small data-error-for="price"></small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn">Зберегти</button>
+        <button type="button" id="cancel" class="btn btn-secondary">Скасувати</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

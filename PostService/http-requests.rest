@@ -1,0 +1,73 @@
+@host = http://localhost:5211
+
+### ПР-36: перевірка роботи сервера
+GET {{host}}/
+
+### Get all postings
+GET {{host}}/postings
+
+### Create new posting
+POST {{host}}/postings
+Content-Type: application/json
+
+{
+  "from": "Іван Петренко",
+  "to": "Олена Коваль",
+  "content": "Документи",
+  "deliveryType": 0,
+  "weight": 0.5,
+  "width": 20,
+  "height": 15,
+  "depth": 2,
+  "value": 100,
+  "price": 15
+}
+
+### Get posting by id
+GET {{host}}/postings/1
+
+### Get posting by non-existing id (404)
+GET {{host}}/postings/999
+
+### Update posting by id
+PUT {{host}}/postings/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "from": "Іван Петренко",
+  "to": "Олена Коваль",
+  "content": "Документи (оновлено)",
+  "deliveryType": 1,
+  "weight": 0.6,
+  "width": 20,
+  "height": 15,
+  "depth": 2,
+  "value": 120,
+  "price": 20
+}
+
+### Get updated posting
+GET {{host}}/postings/1
+
+### Create invalid posting (400 ValidationProblem)
+POST {{host}}/postings
+Content-Type: application/json
+
+{
+  "from": "",
+  "to": "Б",
+  "content": "Холодильник",
+  "deliveryType": 0,
+  "weight": 80,
+  "width": 0,
+  "height": 15,
+  "depth": 2,
+  "price": -5
+}
+
+### Delete posting by id
+DELETE {{host}}/postings/1
+
+### Get deleted posting (404)
+GET {{host}}/postings/1
